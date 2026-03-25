@@ -1,0 +1,161 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model College {
+  id      String  @id @default(uuid())
+  name    String
+  domain  String  @unique
+  lat     Float?
+  lng     Float?
+  users   User[]
+  items   Item[]
+}
+
+model User {
+  id           String   @id @default(uuid())
+  email        String   @unique
+  name         String?
+  bio          String?
+  role         String   @default("STUDENT") // STUDENT, TEACHER, ADMIN
+  photoUrl     String?
+  passwordHash String
+  collegeId    String?
+  college      College? @relation(fields: [collegeId], references: [id])
+  isVerified   Boolean  @default(false)
+  
+  itemsSold    Item[]   @relation("SellerItems")
+  itemsBought  Item[]   @relation("BuyerItems")
+  chatsAsBuyer Chat[]   @relation("BuyerChats")
+  chatsAsSeller Chat[]  @relation("SellerChats")
+  messages     Message[]
+  
+  ratingsReceived Rating[] @relation("RevieweeRatings")
+  ratingsGiven    Rating[] @relation("ReviewerRatings")
+  
+  wishlistItems   Item[]   @relation("UserWishlist")
+  
+  averageRating Float @default(0)
+  feedbacks     Feedback[]
+  notifications Notification[]
+  orders        Order[]  @relation("BuyerOrders")
+}
+
+model Order {
+  id        String   @id @default(uuid())
+  buyerId   String
+  buyer     User     @relation("BuyerOrders", fields: [buyerId], references: [id])
+  total     Float
+  status    String   @default("PENDING") // PENDING, COMPLETED, CANCELLED
+  createdAt DateTime @default(now())
+  
+  items     OrderItem[]
+}
+
+model OrderItem {
+  id        String   @id @default(uuid())
+  orderId   String
+  order     Order    @relation(fields: [orderId], references: [id])
+  itemId    String
+  item      Item     @relation(fields: [itemId], references: [id])
+  price     Float
+}
+
+model Notification {
+  id        String   @id @default(uuid())
+  type      String   // MESSAGE, PRICE_DROP, NEW_ITEM, RATING
+  title     String
+  content   String
+  link      String?
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+  
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+}
+
+model Item {
+  id          String     @id @default(uuid())
+  title       String
+  description String?
+  price       Float
+  status      String     @default("AVAILABLE") // SQLite doesn't support enums natively
+  category    String     @default("OTHER")
+  imageUrl    String?
+  createdAt   DateTime   @default(now())
+  
+  sellerId    String
+  seller      User       @relation("SellerItems", fields: [sellerId], references: [id])
+  
+  buyerId     String?
+  buyer       User?      @relation("BuyerItems", fields: [buyerId], references: [id])
+  
+  collegeId   String
+  college     College    @relation(fields: [collegeId], references: [id])
+  
+  chats       Chat[]
+  ratings     Rating[]
+  wishlistedBy User[]    @relation("UserWishlist")
+  orderItems  OrderItem[]
+}
+
+model Rating {
+  id          String   @id @default(uuid())
+  score       Int
+  comment     String?
+  createdAt   DateTime @default(now())
+  
+  reviewerId  String
+  reviewer    User     @relation("ReviewerRatings", fields: [reviewerId], references: [id])
+  
+  revieweeId  String
+  reviewee    User     @relation("RevieweeRatings", fields: [revieweeId], references: [id])
+  
+  itemId      String
+  item        Item     @relation(fields: [itemId], references: [id])
+}
+
+model Chat {
+  id       String @id @default(uuid())
+  
+  itemId   String
+  item     Item   @relation(fields: [itemId], references: [id])
+  
+  buyerId  String
+  buyer    User   @relation("BuyerChats", fields: [buyerId], references: [id])
+  
+  sellerId String
+  seller   User   @relation("SellerChats", fields: [sellerId], references: [id])
+  
+  isActive Boolean @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt @default(now())
+  
+  messages Message[]
+}
+
+model Message {
+  id        String   @id @default(uuid())
+  content   String
+  createdAt DateTime @default(now())
+  
+  chatId    String
+  chat      Chat     @relation(fields: [chatId], references: [id])
+  
+  senderId  String
+  sender    User     @relation(fields: [senderId], references: [id])
+}
+
+model Feedback {
+  id        String   @id @default(uuid())
+  content   String
+  createdAt DateTime @default(now())
+  
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+}

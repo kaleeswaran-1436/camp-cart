@@ -1,0 +1,16 @@
+src/App.tsx(23,35): error TS2322: Type '{ children: any[]; location: Location<any>; key: string; }' is not assignable to type 'RoutesProps'.
+  Property 'key' does not exist on type 'RoutesProps'.
+src/components/SocketProvider.tsx(11,66): error TS2503: Cannot find namespace 'React'.
+src/pages/ChatPage.tsx(127,39): error TS2503: Cannot find namespace 'React'.
+src/pages/FeedPage.tsx(261,42): error TS2503: Cannot find namespace 'React'.
+src/pages/FeedPage.tsx(312,33): error TS2503: Cannot find namespace 'React'.
+src/pages/FeedPage.tsx(323,35): error TS2503: Cannot find namespace 'React'.
+src/pages/LoginPage.tsx(15,34): error TS2503: Cannot find namespace 'React'.
+src/pages/LoginPage.tsx(17,5): error TS2304: Cannot find name 'setIsLoading'.
+src/pages/LoginPage.tsx(44,7): error TS2304: Cannot find name 'setIsLoading'.
+src/pages/LoginPage.tsx(189,25): error TS2304: Cannot find name 'isLoading'.
+src/pages/LoginPage.tsx(192,16): error TS2304: Cannot find name 'isLoading'.
+src/pages/RegisterPage.tsx(30,34): error TS2503: Cannot find namespace 'React'.
+src/pages/RegisterPage.tsx(297,18): error TS2322: Type '{ audio: false; ref: any; screenshotFormat: "image/jpeg"; className: string; }' is not assignable to type 'WebcamProps'.
+  Type '{ audio: false; ref: any; screenshotFormat: "image/jpeg"; className: string; }' is missing the following properties from type '{ audio: boolean; audioConstraints?: boolean | MediaTrackConstraints; disablePictureInPicture: boolean; forceScreenshotSourceSize: boolean; imageSmoothing: boolean; ... 8 more ...; children?: (childrenProps: ChildrenProps) => JSX.Element; }': disablePictureInPicture, forceScreenshotSourceSize, imageSmoothing, mirrored, and 3 more.
+src/pages/VerifyPage.tsx(17,38): error TS2503: Cannot find namespace 'React'.

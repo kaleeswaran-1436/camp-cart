@@ -1,0 +1,5 @@
+{
+  "name": "CampCart",
+  "description": "A hyper-local, multi-tenant marketplace exclusively for verified college students.",
+  "requestFramePermissions": []
+}
